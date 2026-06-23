@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sales Management</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            margin:0;
+            background:#f4f4f4;
+        }
+
+        header{
+            background:#222;
+            color:white;
+            text-align:center;
+            padding:20px;
+        }
+
+        .container{
+            width:90%;
+            margin:20px auto;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin-bottom:15px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+        }
+
+        th,td{
+            border:1px solid #ccc;
+            padding:10px;
+            text-align:center;
+        }
+
+        th{
+            background:#eee;
+        }
+
+        button{
+            padding:5px 10px;
+            cursor:pointer;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Sales Management</h1>
+</header>
+
+<div class="container">
+
+    <input
+        type="text"
+        id="searchSales"
+        placeholder="Search Product"
+        onkeyup="searchSales()">
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Product</th>
+                <th>Amount</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="salesBody">
+        </tbody>
+    </table>
+
+</div>
+
+<script>
+
+let sales = [
+    {id:1, product:"Laptop", amount:50000},
+    {id:2, product:"Mobile", amount:20000},
+    {id:3, product:"Headphones", amount:3000}
+];
+
+function loadSales(){
+
+    let table = document.getElementById("salesBody");
+    table.innerHTML = "";
+
+    sales.forEach(item => {
+
+        table.innerHTML += `
+        <tr>
+            <td>${item.id}</td>
+            <td>${item.product}</td>
+            <td>₹${item.amount}</td>
+            <td>
+                <button onclick="deleteSale(${item.id})">
+                    Delete
+                </button>
+            </td>
+        </tr>
+        `;
+    });
+}
+
+function deleteSale(id){
+    sales = sales.filter(item => item.id !== id);
+    loadSales();
+}
+
+function searchSales(){
+
+    let value =
+    document.getElementById("searchSales")
+    .value
+    .toLowerCase();
+
+    let rows =
+    document.querySelectorAll("#salesBody tr");
+
+    rows.forEach(row => {
+
+        let text =
+        row.innerText.toLowerCase();
+
+        row.style.display =
+        text.includes(value)
+        ? ""
+        : "none";
+    });
+}
+
+loadSales();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,44 @@
+const express = require("express");
+const cors = require("cors");
+
+const usersRoute =
+require("./routes/users");
+
+const salesRoute =
+require("./routes/sales");
+
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+
+app.use("/users", usersRoute);
+app.use("/sales", salesRoute);
+
+app.post("/login",(req,res)=>{
+
+    const {
+        email,
+        password
+    } = req.body;
+
+    if(
+        email==="admin@gmail.com" &&
+        password==="123456"
+    ){
+        res.json({
+            success:true
+        });
+    }else{
+        res.json({
+            success:false
+        });
+    }
+});
+
+app.listen(5000,()=>{
+
+    console.log(
+        "Server Running On Port 5000"
+    );
+});

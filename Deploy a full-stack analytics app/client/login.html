@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analytics Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login-box">
+    <h1>Analytics Login</h1>
+
+    <input type="email" id="email" placeholder="Enter Email">
+    <br><br>
+
+    <input type="password" id="password" placeholder="Enter Password">
+    <br><br>
+
+    <button onclick="login()">Login</button>
+
+    <p id="message"></p>
+</div>
+
+<script>
+function login() {
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+
+    if (email === "admin@gmail.com" && password === "123456") {
+        alert("Login Successful!");
+        window.location.href = "dashboard.html";
+    } else {
+        document.getElementById("message").innerHTML =
+        "Invalid Email or Password";
+    }
+}
+</script>
+
+</body>
+</html>
